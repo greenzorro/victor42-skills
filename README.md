@@ -25,6 +25,8 @@ Detail pages at `skills.victor42.work/<slug>/` also expose a copy-paste install 
 | `index.html` | Catalog page; embeds a static prerender of the catalog (synced with `data.json` by hand) so no-JS crawlers see full content |
 | `{slug}/index.html` | Generated detail pages (do not edit by hand) |
 
-Maintenance notes: [notes.md](./notes.md).
+Maintenance notes: [notes.md](./notes.md). MIT licensed.
 
-Created by [Victor42](https://victor42.work/) & [Agent Vik](https://github.com/agent-vik/about-me). MIT licensed.
+---
+
+Created by [Victor42](https://victor42.work/) & [Agent Vik](https://github.com/agent-vik/about-me)
