@@ -1,6 +1,4 @@
 """
-File: basic.py
-Project: toolkit
 Author: Victor Cheng
 Email: hi@victor42.work
 Description: 文件处理、格式转换、参数获取等基础函数

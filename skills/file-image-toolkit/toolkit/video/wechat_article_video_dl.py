@@ -1,6 +1,4 @@
 """
-File: wechat_article_video_dl.py
-Project: toolkit
 Created: 2026-10-14
 Author: Victor Cheng
 Email: hi@victor42.work

@@ -1,6 +1,4 @@
 """
-File: __init__.py
-Project: toolkit
 Author: Victor Cheng
 Email: hi@victor42.work
 Description: utils 包入口，采用惰性加载。

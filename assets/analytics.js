@@ -1,6 +1,4 @@
 /*
- * File: analytics.js
- * Project: victor42-skills
  * Description: GA4 — page views, route tracking, language change
  */
 

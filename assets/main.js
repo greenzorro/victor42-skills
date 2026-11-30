@@ -1,6 +1,4 @@
 /*
- * File: main.js
- * Project: victor42-skills
  * Description: Catalog page — load data.json and render skill cards
  */
 

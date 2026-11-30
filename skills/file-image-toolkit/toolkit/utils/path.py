@@ -1,6 +1,4 @@
 """
-File: path.py
-Project: toolkit
 Author: Victor Cheng
 Email: hi@victor42.work
 Description: 跨平台路径配置（下载目录与平台识别）

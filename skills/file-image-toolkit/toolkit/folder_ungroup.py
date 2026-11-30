@@ -1,6 +1,4 @@
 """
-File: folder_ungroup.py
-Project: toolkit
 Created: 2026-01-23 06:00:26
 Author: Victor Cheng
 Email: hi@victor42.work

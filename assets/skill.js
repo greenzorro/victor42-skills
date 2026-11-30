@@ -1,6 +1,4 @@
 /*
- * File: skill.js
- * Project: victor42-skills
  * Description: Skill detail page — copy install prompt, theme, language
  */
 

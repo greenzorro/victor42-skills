@@ -1,6 +1,4 @@
 /*
- * File: shared.js
- * Project: victor42-skills
  * Description: Shared theme, language, and i18n helpers
  */
 

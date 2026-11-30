@@ -1,6 +1,4 @@
 """
-File: video.py
-Project: toolkit
 Author: Victor Cheng
 Email: hi@victor42.work
 Description: FFmpeg 命令构建与执行

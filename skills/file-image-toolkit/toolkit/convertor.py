@@ -1,6 +1,4 @@
 """
-File: convertor.py
-Project: toolkit
 Created: 2025-11-01 10:24:26
 Author: Victor Cheng
 Email: hi@victor42.work

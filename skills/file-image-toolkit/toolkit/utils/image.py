@@ -1,6 +1,4 @@
 """
-File: image.py
-Project: toolkit
 Author: Victor Cheng
 Email: hi@victor42.work
 Description: 图像处理函数（裁剪、缩放、指纹、去重、GIF 转换）
