@@ -1,6 +1,6 @@
 ---
 name: file-image-toolkit
-description: Use when processing files, converting formats, resizing/scaling/deduplicating images, composing GIFs, converting video, downloading videos embedded in WeChat articles, or managing bulk file operations. Provides CLI tools for image, video, and general file manipulation.
+description: Use when processing files, converting formats, resizing/scaling/upscaling/deduplicating images, composing GIFs, converting video, downloading videos embedded in WeChat articles, or managing bulk file operations. Provides CLI tools for image, video, and general file manipulation.
 ---
 
 # File-Image Toolkit
@@ -88,22 +88,35 @@ On Linux, may also need system libs: `sudo apt install libgl1-mesa-glx libglib2.
 
 **opencv-python is NOT required** unless using `image/avatar_cropper.py` (face detection). All other image tools work with just Pillow.
 
+### Step 5: Check onnxruntime (AI upscale only)
+
+```bash
+cd SKILL_DIR/toolkit && "$PY" image/upscaler.py --check
+```
+
+**If `onnxruntime` is missing → install it** (only needed for `image/upscaler.py`):
+- macOS / Linux: `"$PY" -m pip install onnxruntime`
+- Windows (Intel/AMD/NVIDIA via DirectML): `"$PY" -m pip uninstall -y onnxruntime && "$PY" -m pip install onnxruntime-directml`
+
+Model weights (`photo` 1.7 MB, `illust` 17.9 MB) auto-download on first run to per-device cache `~/.cache/routine-upscaler/` with automatic `huggingface.co` → `hf-mirror.com` fallback and SHA256 verification.
+
 ### Prerequisite Matrix
 
 All scripts require Python 3.8+ and the Pillow stack.
 
-| Script | FFmpeg | curl | opencv | Pillow stack |
-|--------|:------:|:----:|:------:|:------------:|
-| convertor (image) | ❌ | ❌ | ❌ | ✅ |
-| convertor (audio/video) | ✅ | ❌ | ❌ | ✅ |
-| convertor (video→GIF) | ✅ | ❌ | ❌ | ✅ |
-| folder_ungroup | ❌ | ❌ | ❌ | ✅ |
-| rename_by_csv | ❌ | ❌ | ❌ | ✅ |
-| resizer / scaler / dedup | ❌ | ❌ | ❌ | ✅ |
-| frames_2_gif / gif_2_frames | ❌ | ❌ | ❌ | ✅ |
-| avatar_cropper | ❌ | ❌ | ✅ | ✅ |
-| images_2_video | ✅ | ❌ | ❌ | ✅ |
-| wechat_article_video_dl | ❌ | ✅ | ❌ | ✅ |
+| Script | FFmpeg | curl | opencv | onnxruntime | Pillow stack |
+|--------|:------:|:----:|:------:|:-----------:|:------------:|
+| convertor (image) | ❌ | ❌ | ❌ | ❌ | ✅ |
+| convertor (audio/video) | ✅ | ❌ | ❌ | ❌ | ✅ |
+| convertor (video→GIF) | ✅ | ❌ | ❌ | ❌ | ✅ |
+| folder_flattener | ❌ | ❌ | ❌ | ❌ | ✅ |
+| rename_by_csv | ❌ | ❌ | ❌ | ❌ | ✅ |
+| resizer / scaler / dedup | ❌ | ❌ | ❌ | ❌ | ✅ |
+| frames_2_gif / gif_2_frames | ❌ | ❌ | ❌ | ❌ | ✅ |
+| avatar_cropper | ❌ | ❌ | ✅ | ❌ | ✅ |
+| upscaler | ❌ | ❌ | ❌ | ✅ | ✅ |
+| images_2_video | ✅ | ❌ | ❌ | ❌ | ✅ |
+| wechat_article_video_dl | ❌ | ✅ | ❌ | ❌ | ✅ |
 
 ## Toolkit Location
 
@@ -118,10 +131,11 @@ cd SKILL_DIR/toolkit && python <script> --help
 | Task | Script | Key Args |
 |------|--------|----------|
 | Format conversion (img/audio/video) | `convertor.py` | `--source`, `--output`, `--format`, `--dry-run` |
-| Flatten nested folders | `folder_ungroup.py` | `--source`, `--output`, `--dry-run` |
+| Flatten nested folders | `folder_flattener.py` | `--source`, `--output`, `--dry-run` |
 | Batch rename by CSV | `rename_by_csv.py` | `--csv`, `--source`, `--output`, `--dry-run` |
 | Resize image (crop/pad) | `image/resizer.py` | `--source`, `--output`, `--width`, `--height`, `--mode` |
 | Scale image proportionally | `image/scaler.py` | `--source`, `--output`, `--max-size`, `--mode`, `--min-width` |
+| Upscale image with AI (2x–4x) | `image/upscaler.py` | `--source`, `--output`, `--mode`, `--scale`, `--format`, `--check`, `--dry-run` |
 | Crop avatar from face | `image/avatar_cropper.py` | `--source`, `--output`, `--shape`, `--size`, `--padding` |
 | Deduplicate similar images | `image/dedup.py` | `--source`, `--output`, `--threshold`, `--execute` |
 | Frames → GIF | `image/frames_2_gif.py` | `--source`, `--output`, `--duration`, `--loop` |
@@ -141,7 +155,7 @@ cd SKILL_DIR/toolkit && python <script> --help
 All scripts accept single file or folder. Folder mode processes all matching files recursively.
 
 ### Dry Run
-`convertor.py`, `folder_ungroup.py`, and `rename_by_csv.py` accept `--dry-run` to list the planned work without creating directories or writing files. Prefer it when the user is unsure about the output.
+`convertor.py`, `folder_flattener.py`, `rename_by_csv.py`, and `image/upscaler.py` accept `--dry-run` to list the planned work without creating directories or writing files. Prefer it when the user is unsure about the output.
 
 ### No Silent Overwrites
 When recursive folder processing would produce colliding filenames, the toolkit appends `_2`, `_3`, … instead of overwriting. No input file is ever lost.

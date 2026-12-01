@@ -85,9 +85,9 @@ python script.py
 
 ### 文件管理工具
 
-#### `folder_ungroup.py` - 文件夹解组工具
+#### `folder_flattener.py` - 文件夹扁平化工具
 **功能：** 将嵌套文件夹中的所有文件提取到单一文件夹中
-**输出：** 默认 `PATH_DOWNLOADS/Ungrouped`；遇同名自动加序号，不覆盖
+**输出：** 默认 `PATH_DOWNLOADS/Flattened`；遇同名自动加序号，不覆盖
 **参数：** `--source` `--output` `--dry-run`
 
 ---
@@ -142,6 +142,15 @@ python script.py
 **功能：** 将GIF分解为单独图片帧
 **输入：** 支持单个 GIF 文件或包含 GIF 文件的文件夹
 **参数：** `--source` `--output`
+
+---
+
+### `upscaler.py` - 本地 AI 图像超分工具
+**功能：** 基于 ONNX Runtime 的跨平台本地 AI 图像超分，内建 `photo`（摄影/写实）与 `illust`（插画/线稿/UI）两套常备 4× 模型，支持目标倍率缩放、透明通道保持与环境自检
+**输入：** 单张图片或图片文件夹（支持 jpg、jpeg、png、webp、bmp、tiff；支持 `--recursive` 递归处理）
+**输出：** 默认 `PATH_DOWNLOADS/Img_upscaled`（WSL 默认指向 Windows 下载目录）；不覆盖源文件
+**参数：** `--source` `--output` `--mode`（photo/illust）`--scale` `--format`（keep/png/webp/jpg）`--quality` `--device` `--check` `--dry-run`（完整参数见 `--help`）
+**依赖：** 需要 `onnxruntime`（Windows 推荐 `onnxruntime-directml`）；模型权重按设备本地缓存在 `~/.cache/routine-upscaler/`，首次运行自动从主源（`huggingface.co`）或国内镜像（`hf-mirror.com`）下载并校验 SHA256
 
 ---
 

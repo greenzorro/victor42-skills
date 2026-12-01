@@ -137,6 +137,7 @@
             "items": [
               "「把这些 png 转成 webp」→ 整个文件夹批量转，同名文件自动加序号",
               "「把这张图缩到 800px」→ 等比缩放，不裁掉内容",
+              "「把这张插画高清放大 4 倍」→ 本地 AI 超分，保清晰、留透明通道",
               "「这几张图合成 GIF」→ 多帧合成，也能把 GIF 拆回帧序列",
               "「从视频里提取音频」→ mp4 直接出 mp3",
               "「把嵌套文件夹里的文件都提取出来」→ 压平到一层，文件名不丢",
@@ -149,6 +150,7 @@
               "格式互转：jpg / jpeg / png / webp / avif / gif / bmp / tiff 任意互转",
               "按尺寸改：指定宽高，裁剪或填充",
               "按边长缩放：设定最大边长，保持比例",
+              "AI 超分放大：支持摄影写实（photo）与插画线稿（illust）两套模型，保留透明通道",
               "裁头像：自动检测人脸，输出圆形或方形",
               "去重：感知哈希找相似图，副本移入单独目录，保留最清晰那张",
               "GIF：多帧合成，或拆成帧序列"
@@ -181,6 +183,7 @@
             "heading": "动手前会发生什么",
             "items": [
               "首次运行自动检查 Python 3.8+ 与依赖包，缺了帮你装",
+              "AI 超分按需使用 onnxruntime；模型权重（photo 1.7MB / illust 17.9MB）首次运行自动缓存到本地",
               "只有音视频的活才需要 FFmpeg（4.3+），纯图片处理不需要",
               "批量转换、压平、重命名可以先看一份计划（dry-run）再执行",
               "同名文件自动加序号，不覆盖原文件"
@@ -193,6 +196,7 @@
             "items": [
               "“Turn these pngs into webp” → whole-folder batch, same-name files get numbered",
               "“Scale this image to 800px” → proportional, nothing cropped",
+              "“Upscale this illustration 4x” → local AI super-resolution with alpha preservation",
               "“Turn these images into a GIF” → multi-frame compose, or split a GIF back into frames",
               "“Pull the audio out of this video” → mp4 in, mp3 out",
               "“Flatten this nested folder” → one level, no filenames lost",
@@ -205,6 +209,7 @@
               "Convert between jpg / jpeg / png / webp / avif / gif / bmp / tiff",
               "Resize by exact width and height, crop or pad",
               "Scale by longest edge, keeping the aspect ratio",
+              "AI upscaling: dedicated photo and illustration/line-art models with alpha support",
               "Avatar crop: face detection, round or square output",
               "Dedupe: perceptual hash finds near-duplicates, moves copies to a separate folder and keeps the sharpest one",
               "GIF: compose frames into a GIF, or split one back into frames"
@@ -237,6 +242,7 @@
             "heading": "What happens before it touches your files",
             "items": [
               "First run checks Python 3.8+ and the dependency packages, installing what's missing",
+              "AI upscaling uses onnxruntime on demand; weights (1.7 MB photo / 17.9 MB illust) auto-cache locally on first run",
               "FFmpeg (4.3+) is only needed for audio and video work; image-only tasks don't need it",
               "Batch convert, flatten and rename can run a dry-run plan first",
               "Same-name files get numbered; originals are never overwritten"
@@ -247,6 +253,7 @@
       "triggers": {
         "zh": [
           "图片转换",
+          "图片超分",
           "批量重命名",
           "图片去重",
           "GIF",
@@ -257,6 +264,7 @@
         "en": [
           "image convert",
           "resize",
+          "upscale",
           "dedup",
           "gif",
           "video convert",
@@ -266,7 +274,7 @@
       },
       "zipFile": "file-image-toolkit.zip",
       "installDir": "file-image-toolkit",
-      "updated": "2026-10-16"
+      "updated": "2026-12-01"
     },
     {
       "slug": "china-travel-data",

@@ -2,27 +2,27 @@
 Created: 2026-01-23 06:00:26
 Author: Victor Cheng
 Email: hi@victor42.work
-Description: 把文件里的文件夹拆开，取出全部文件
+Description: 将嵌套文件夹中的所有文件扁平化提取到单一目录
 """
 
 import os
 import sys
 import argparse
-from utils.basic import get_param_value, folder_ungroup, plan_folder_ungroup
+from utils.basic import get_param_value, flatten_folder, plan_flatten_folder
 from utils.path import platform_type, PATH_DOWNLOADS_FROM_WIN, PATH_DOWNLOADS
 
 
 def main():
-    """主函数：执行文件夹解组操作"""
+    """主函数：执行文件夹扁平化操作"""
     parser = argparse.ArgumentParser(
-        description="把文件里的文件夹拆开，取出全部文件",
+        description="将嵌套文件夹中的所有文件扁平化提取到单一目录",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
 
     # 添加参数
     parser.add_argument("--source", "-s", help="源文件夹路径")
     parser.add_argument(
-        "--output", "-o", help="输出文件夹路径（默认：PATH_DOWNLOADS/Ungrouped）"
+        "--output", "-o", help="输出文件夹路径（默认：PATH_DOWNLOADS/Flattened）"
     )
     parser.add_argument(
         "--dry-run",
@@ -43,9 +43,9 @@ def main():
 
     # 获取目标文件夹路径（可选参数，有脚本默认值，不问用户）
     if platform_type == "wsl":
-        default_output = os.path.join(PATH_DOWNLOADS_FROM_WIN, "Ungrouped")
+        default_output = os.path.join(PATH_DOWNLOADS_FROM_WIN, "Flattened")
     else:
-        default_output = os.path.join(PATH_DOWNLOADS, "Ungrouped")
+        default_output = os.path.join(PATH_DOWNLOADS, "Flattened")
     DST_FOLDER = get_param_value(args, "output", script_default=default_output)
 
     if args.dry_run:
@@ -53,17 +53,17 @@ def main():
     elif not os.path.exists(DST_FOLDER):
         os.makedirs(DST_FOLDER)
 
-    # 执行解组操作
+    # 执行扁平化操作
     if args.dry_run:
-        for src_file_path, dst_file_path in plan_folder_ungroup(
+        for src_file_path, dst_file_path in plan_flatten_folder(
             SRC_FOLDER, DST_FOLDER
         ):
             print(f"[dry-run] 将复制: {src_file_path} -> {dst_file_path}")
         print(f"dry-run output folder:\n{DST_FOLDER}")
         return
 
-    folder_ungroup(SRC_FOLDER, DST_FOLDER)
-    print(f"ungrouped to:\n{DST_FOLDER}")
+    flatten_folder(SRC_FOLDER, DST_FOLDER)
+    print(f"flattened to:\n{DST_FOLDER}")
 
 
 if __name__ == "__main__":

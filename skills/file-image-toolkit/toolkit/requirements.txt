@@ -2,8 +2,9 @@
 #
 # 安装：pip install -r requirements.txt
 #
-# 说明：本文件覆盖全部工具。仅使用图像类工具时，可省略最后一行
-#       opencv-python（约 40MB，只有 avatar_cropper.py 的人脸检测需要）。
+# 说明：本文件覆盖全部工具。仅使用基础图像类工具时，可省略末尾两项：
+#       - opencv-python（约 40MB，只有 avatar_cropper.py 的人脸检测需要）
+#       - onnxruntime（只有 upscaler.py 的本地 AI 超分需要；Windows 侧推荐改用 onnxruntime-directml）
 
 # 图像处理核心（convertor / resizer / scaler / dedup / frames_2_gif / gif_2_frames 必需）
 Pillow>=12.0
@@ -13,3 +14,6 @@ numpy>=2.0
 
 # 仅 avatar_cropper.py（人脸检测）需要
 opencv-python>=4.10
+
+# 仅 upscaler.py（本地 AI 超分）需要；Windows 推荐改安装 onnxruntime-directml
+onnxruntime>=1.18

@@ -96,8 +96,8 @@ def plan_flattened_destinations(source_paths, dst_path, dst_extension=None):
     return plan
 
 
-def plan_folder_ungroup(src_path, dst_path):
-    """列出文件夹解组将执行的复制计划。"""
+def plan_flatten_folder(src_path, dst_path):
+    """列出文件夹扁平化将执行的复制计划。"""
     source_files = []
     for root, dirs, files in os.walk(src_path):
         dirs.sort()
@@ -106,8 +106,8 @@ def plan_folder_ungroup(src_path, dst_path):
     return plan_flattened_destinations(source_files, dst_path)
 
 
-def folder_ungroup(src_path, dst_path):
-    """把文件里的文件夹拆开，取出全部文件
+def flatten_folder(src_path, dst_path):
+    """将嵌套文件夹中的所有文件扁平化提取到单一目录
 
     :param str src_path: 源文件夹路径
     :param str dst_path: 目标文件夹路径
@@ -115,7 +115,7 @@ def folder_ungroup(src_path, dst_path):
     if not os.path.exists(dst_path):
         os.makedirs(dst_path)
 
-    for src_file_path, dst_file_path in plan_folder_ungroup(src_path, dst_path):
+    for src_file_path, dst_file_path in plan_flatten_folder(src_path, dst_path):
         shutil.copy(src_file_path, dst_file_path)
 
 
