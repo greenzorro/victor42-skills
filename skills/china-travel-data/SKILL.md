@@ -1,13 +1,13 @@
 ---
 name: china-travel-data
-description: Use when an agent needs live China travel data — geocoding, POI search, driving routes and map tiles (高德 Amap), flight schedules, transfers and fares (飞常准 Variflight), high-speed rail tickets (携程 Ctrip), coach and bus schedules, scenic-area tickets and opening hours (同程 Chengxin), weather and city coordinates (Open-Meteo) — or the planning order and mode trade-offs behind a trip. Triggers on 查航班 / 查火车票 / 查大巴 / 查景区门票 / 查开放时间 / 查天气 / 查景点坐标 / 查驾车距离 / 行程该先定什么. Not for generating a full itinerary or shortlisting attractions.
+description: Use when an agent needs live China travel data — geocoding, POI search, driving routes and map tiles (高德 Amap), flight schedules, transfers and fares (飞常准 Variflight), high-speed rail tickets (携程 Ctrip), coach and bus schedules, scenic-area tickets and opening hours (同程 Chengxin), hotel rooms and live rates (RollingGo), weather and city coordinates (Open-Meteo) — or the planning order and mode trade-offs behind a trip. Triggers on 查航班 / 查火车票 / 查大巴 / 查酒店 / 查房型 / 查景区门票 / 查开放时间 / 查天气 / 查景点坐标 / 查驾车距离 / 行程该先定什么. Not for generating a full itinerary or shortlisting attractions.
 ---
 
 # 国内旅行数据源
 
 ## 这个 skill 做什么
 
-给 Agent 一套能直接调用的国内旅行数据接入说明：五个源、各自的端点与参数、认证方式、配额、已知的坑、返回字段。
+给 Agent 一套能直接调用的旅行数据接入说明：六个源、各自的端点与参数、认证方式、配额、已知的坑、返回字段。
 
 提供两样东西：**数据源怎么接**，以及**行程该按什么顺序定、两种模式怎么选**。
 
@@ -19,7 +19,7 @@ description: Use when an agent needs live China travel data — geocoding, POI s
 
 这条线落在哪：给规划**顺序**、模式**公式**、以及已查到的事实数据；不给点名景点、不给到小时的日程、不替人挑餐厅。用户说「你自己定就行」也不放宽。
 
-## 五个源
+## 六个源
 
 | 源 | 能回答什么 | 认证 | 参考 |
 |---|---|---|---|
@@ -28,6 +28,7 @@ description: Use when an agent needs live China travel data — geocoding, POI s
 | 携程 SSR | 车次、时刻、历时、余票、票价 | 无 | `references/ctrip-train.md` |
 | Open-Meteo | 天气预报、城市地理编码、历史天气、空气质量 | 无 | `references/open-meteo.md` |
 | 同程程心 | 长途客运班次与票价、景区门票与开放时间、低价目的地探索（非全量）、酒旅初筛 | `Authorization: Bearer` + body `version` | `references/tongcheng.md` |
+| RollingGo | 酒店实时房型与含税价、含早与取消政策、海外库存 | `Authorization: Bearer` + JSON-RPC | `references/rollinggo.md` |
 
 另有两条：`references/planning-basis.md`（两种旅行模式、规划顺序、三条判断）、`references/variflight-key-provisioning.md`（额度耗尽后自助开通 Key）。
 
@@ -45,6 +46,9 @@ description: Use when an agent needs live China travel data — geocoding, POI s
 - 要长途客运班次 → 同程 `/busResource`（国内唯一结构化公路客运接口）
 - 要景区门票价、开放时间、建议游玩时长 → 同程 `/sceneryResource`；当日是否临时闭园或限流，另向官方渠道确认
 - 只知道出发地、想找便宜去处 → 同程 `/flightResource` 只传 `departure` 加 `lowPrice: true`；拿到目的地后再回飞常准查时刻。这列表是精选推荐而非全量，**不能拿它的「无直飞」或 0 条结果判定航线不存在**，也不能据此淘汰目的地
+- 要酒店房型、含早与可取消政策 → RollingGo：先 `searchHotels` 筛候选拿 `hotelId`，再 `getHotelDetail` 查指定日期的房型报价；海外目的地首选，国内县级城市与景区周边也可用
+- 只要酒店级起步价做初筛 → 同程 `/hotelResource`，比 RollingGo 轻，但没有分房型报价
+- 要开业装修年份、床宽、评分与评价数 → RollingGo 与同程都不返回，去携程页面核对
 - 要某地某几天的天气 → Open-Meteo：先 `geocoding-api` 拿坐标，再 `forecast`
 - 要把坐标画成可交互地图 → 高德瓦片（不吃配额），配你自己的前端
 
@@ -57,6 +61,7 @@ description: Use when an agent needs live China travel data — geocoding, POI s
 - **高德**：在 https://console.amap.com 申请「Web 服务」类型 Key。POI 检索是唯一紧张的一项（快照约 100 次/天，详见 `references/amap.md`），其余能力宽松得多。
 - **飞常准**：在 https://ai.variflight.com 注册，Key 在 `/keys` 页。新账号有体验额度，用完即止。
 - **同程程心**：激活码在同程旅行 App 或微信小程序（微信 → 我 → 服务 → 火车票机票 / 酒店民宿）顶部搜索「程心激活码」获取，`tc-` 前缀静态码。配额与有效期由服务端托管，网关不提供余额查询；返回 `code: 3` 即失效或额度耗尽，重新申领。
+- **RollingGo**：按官方文档（https://github.com/RollingGo-AI/RollingGo-hotel-MCP-CN）注册后签发 `mcp_` 前缀的 key；连通性可用 `tools/call` → `getHotelSearchTags` 验证，不消耗房源查询。
 - **携程 / Open-Meteo**：无需 Key。
 
 > 具体配额、体验额度、预报窗口都是平台政策，会变。本文提到的数字是 2026-10 的快照，**以官方控制台与文档为准**。
@@ -87,3 +92,4 @@ Key 从环境变量读，不要写进代码、对话或共享文档。额度耗�
 - `references/planning-basis.md` — 规划地基：两模式公式、规划顺序、三条判断
 - `references/variflight-key-provisioning.md` — 飞常准 Key 自助开通：接口直连、激活、风控与降级
 - `references/tongcheng.md` — 同程程心：激活码、端点、双层信封与状态码、字段表、必传 `query`、禁调接口
+- `references/rollinggo.md` — RollingGo：JSON-RPC 调用、四个工具、两段式查价、字段边界、亲子与币种参数
