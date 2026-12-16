@@ -3,7 +3,7 @@
  */
 
 const DATA_URL = './data.json?v=20260811';
-const SITE_DATE_MODIFIED = '2026-07-30';
+const SITE_DATE_MODIFIED = '2026-12-16';
 const OG_IMAGE_URL = 'https://skills.victor42.work/assets/og-image.png';
 
 document.addEventListener('DOMContentLoaded', function() {

@@ -48,6 +48,8 @@ victor42-skills/
 │   └── generate_og_images.py  # 生成 OG 分享图
 ├── sitemap.xml             # 脚本生成
 ├── robots.txt
+├── ByteDanceVerify.html    # 头条站长验证文件
+├── _redirects              # Cloudflare Pages 静态重写（ByteDanceVerify.html → 200）
 ├── notes.md                # 本备忘录
 ├── README.md
 └── LICENSE                 # MIT
@@ -105,6 +107,7 @@ print("json-ld ok:", n, "blocks /", len(fs), "pages")
 - **hreflang**：单 URL + JS 切语言；每页自指 `zh-CN` / `en` / `x-default`。
 - **canonical / sitemap**：canonical 指自身；`sitemap.xml` 的 `lastmod` 用各 skill 的 `updated`。
 - **GA**：`analytics.js` 记 `page_view` 与 `language_change`。
+- **站长验证**：根目录 `ByteDanceVerify.html` 配合 `_redirects`（200 重写）用于头条站长验证。
 
 ### 3.4 语言与主题
 
