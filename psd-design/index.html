@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PSD 设计 - Victor42 · Agent Skills</title>
 
-    <meta name="description" content="当你要把已有 PSD 拆图层做尺寸延展、改稿，或生成能改字的 PSD，它直接调本机 Photoshop 干活，不破坏原结构。">
+    <meta name="description" content="当你不会用 PS 却要二次加工别人的 PSD，只要电脑上装了 Photoshop，它让 AI 替你改字、换图、拆图层、延展尺寸。">
     <meta name="author" content="Victor42">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://skills.victor42.work/psd-design/">
@@ -23,7 +23,7 @@
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="PSD 设计 - Victor42 · Agent Skills">
-    <meta property="og:description" content="当你要把已有 PSD 拆图层做尺寸延展、改稿，或生成能改字的 PSD，它直接调本机 Photoshop 干活，不破坏原结构。">
+    <meta property="og:description" content="当你不会用 PS 却要二次加工别人的 PSD，只要电脑上装了 Photoshop，它让 AI 替你改字、换图、拆图层、延展尺寸。">
     <meta property="og:url" content="https://skills.victor42.work/psd-design/">
     <meta property="og:site_name" content="Victor42 · Agent Skills">
     <meta property="og:locale" content="zh_CN">
@@ -35,7 +35,7 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="PSD 设计">
-    <meta name="twitter:description" content="当你要把已有 PSD 拆图层做尺寸延展、改稿，或生成能改字的 PSD，它直接调本机 Photoshop 干活，不破坏原结构。">
+    <meta name="twitter:description" content="当你不会用 PS 却要二次加工别人的 PSD，只要电脑上装了 Photoshop，它让 AI 替你改字、换图、拆图层、延展尺寸。">
     <meta name="twitter:image" content="https://skills.victor42.work/assets/og-psd-design.png">
 
     <meta name="theme-color" content="#2A9D8F">
@@ -49,7 +49,7 @@
   "@type": "SoftwareApplication",
   "name": "PSD Design",
   "alternateName": "PSD 设计",
-  "description": "When you need to split an existing PSD for a new-size adaptation, edit a PSD, or build a fresh editable one, it drives your local Photoshop directly without breaking the layer structure.",
+  "description": "When you need to rework someone else's PSD without knowing Photoshop, it lets your AI edit text, swap images, extract layers or adapt sizes—all you need is Photoshop installed.",
   "url": "https://skills.victor42.work/psd-design/",
   "downloadUrl": "https://cloud.victor42.work/skills/psd-design.zip",
   "codeRepository": "https://github.com/greenzorro/victor42-skills",
@@ -101,8 +101,8 @@
             <div class="detail-emoji" aria-hidden="true">🎨</div>
             <h1 class="detail-title" data-lang="zh">PSD 设计</h1>
             <h1 class="detail-title" data-lang="en" hidden>PSD Design</h1>
-            <p class="detail-summary" data-lang="zh">当你要把已有 PSD 拆图层做尺寸延展、改稿，或生成能改字的 PSD，它直接调本机 Photoshop 干活，不破坏原结构。</p>
-            <p class="detail-summary" data-lang="en" hidden>When you need to split an existing PSD for a new-size adaptation, edit a PSD, or build a fresh editable one, it drives your local Photoshop directly without breaking the layer structure.</p>
+            <p class="detail-summary" data-lang="zh">当你不会用 PS 却要二次加工别人的 PSD，只要电脑上装了 Photoshop，它让 AI 替你改字、换图、拆图层、延展尺寸。</p>
+            <p class="detail-summary" data-lang="en" hidden>When you need to rework someone else&#x27;s PSD without knowing Photoshop, it lets your AI edit text, swap images, extract layers or adapt sizes—all you need is Photoshop installed.</p>
         </header>
 
         <section class="panel">
@@ -110,16 +110,18 @@
             <h2 data-lang="en" hidden>Triggers</h2>
             <ul class="tag-list" data-lang="zh">
     <li>PSD</li>
-    <li>生成 PSD</li>
+    <li>改 PSD</li>
+    <li>PSD 二次加工</li>
     <li>PSD 改文字</li>
     <li>PSD 拆图层</li>
-    <li>字体回落</li>
+    <li>生成 PSD</li>
             </ul>
             <ul class="tag-list" data-lang="en" hidden>
     <li>PSD</li>
-    <li>generate PSD</li>
+    <li>rework PSD</li>
     <li>edit PSD text</li>
     <li>export PSD layers</li>
+    <li>generate PSD</li>
     <li>Photoshop font fallback</li>
             </ul>
         </section>
@@ -129,19 +131,27 @@
     <section class="capability-block">
       <h3>你可以这样交代它</h3>
       <ul>
-        <li>「把这张横版海报 PSD 拆出背景、人物和 logo，重排成竖版尺寸，文字还要能改」→ 先导出透明图层素材，再按新画布生成带真实文本层的可编辑 PSD，附预览图</li>
-        <li>「把这份 PSD 的主标题改掉，logo 换新图，背景先隐藏」→ 保留原图层结构与样式，默认另存新文件</li>
-        <li>「把这份 PSD 的所有图层导成透明 PNG 素材」→ 每个图层一张满幅透明图，附逐条 OK/MISS 核对表</li>
-        <li>不用手写脚本：把需求说清楚，Agent 负责整理参数并调 Photoshop 跑完</li>
+        <li>「把设计师给的这份 PSD 里的标题文字改掉，logo 换新图，背景图层先隐藏」→ 保留原图层结构与图层样式，直接按看得见的文字定位修改，默认另存新文件，不动原稿</li>
+        <li>「把这张横版海报 PSD 拆出背景、人物和 logo，重排成竖版尺寸，文字还要能改」→ 先拆出透明图层素材，再按新画布生成带真实可编辑文本层的 PSD 并附预览图</li>
+        <li>「把这份 PSD 的所有图层导成透明 PNG 素材」→ 每个图层一张满幅透明图，并附逐条导出核对清单</li>
+        <li>不用学 Photoshop 界面，也不用写脚本：把想改的地方用自然语言说清楚，AI 直接驱动你电脑里的 PS 跑完</li>
       </ul>
     </section>
     <section class="capability-block">
-      <h3>边界与运行前提</h3>
+      <h3>为什么改出来靠谱</h3>
       <ul>
-        <li>不含版式逻辑：画布多大、元素放哪、选什么字体都由你或具体项目决定，它只负责把设计准确落成 PSD</li>
-        <li>需要本机装有正版 Photoshop（macOS 或 Windows）与 Python 3.9+（含 Pillow）；Linux 与 Photoshop Elements 不支持</li>
-        <li>用到的字体仍需已安装且能被 Photoshop 识别；写错字体名时 PS 不会报错，开工前可用它提前探测</li>
-        <li>首次使用可一键自检环境与 Photoshop 链路，确认无误再批量出图</li>
+        <li>真正由本机 Photoshop 渲染，不是第三方库硬拼——文字层交付后仍可双击改字，字形不会糊或被填实</li>
+        <li>默认另存新文件，不覆盖原稿；目标图层未命中时会报错并列出图层名，不会静默跳过</li>
+        <li>改字前可先探测字体是否真的被 Photoshop 识别，避开 PS 找不到字体却不报错、偷偷替换字体的暗坑</li>
+        <li>首次使用可一键自检环境与 Photoshop 链路，确认跑通再动正式文件</li>
+      </ul>
+    </section>
+    <section class="capability-block">
+      <h3>前提与边界</h3>
+      <ul>
+        <li>唯一硬前提：电脑上已安装正版 Photoshop（macOS 或 Windows）及 Python 3.9+（含 Pillow）；Linux 与 Photoshop Elements 不支持</li>
+        <li>用到的字体需已安装且能被 Photoshop 识别</li>
+        <li>只负责把你的修改意图准确落成 PSD，不替你做版式决策——画布多大、元素放哪、选什么字体，仍由你或你的项目说了算</li>
       </ul>
     </section>
         </section>
@@ -150,19 +160,27 @@
     <section class="capability-block">
       <h3>What you can ask</h3>
       <ul>
-        <li>“Split the background, subject and logo out of this landscape poster PSD and adapt it into a vertical size, keeping the text editable.” → exports transparent layer assets, then builds a new editable PSD on the target canvas with real text layers and a preview image</li>
-        <li>“Update the headline in this PSD, swap the logo, and hide the background.” → keeps the original layer structure and styles, saving to a new file by default</li>
-        <li>“Export every layer in this PSD as transparent PNG assets.” → full-canvas transparent PNGs, plus a line-by-line OK/MISS report</li>
-        <li>No scripting by hand: state what you need, and the agent builds the spec and runs Photoshop for you</li>
+        <li>“Update the headline in this PSD from our designer, swap the logo for the new file, and hide the background layer.” → keeps the original layer tree and styles, matches by visible text directly, and saves to a new file without touching the original</li>
+        <li>“Pull the background, subject and logo out of this landscape poster PSD and adapt it to a vertical size, keeping the text editable.” → exports transparent layer assets, then builds a new PSD on the target canvas with real editable text layers and a preview</li>
+        <li>“Export every layer in this PSD as transparent PNG assets.” → full-canvas transparent PNGs plus a line-by-line export check report</li>
+        <li>No Photoshop skills or scripting needed: describe what you want changed in plain language, and your AI drives your local Photoshop to finish it</li>
       </ul>
     </section>
     <section class="capability-block">
-      <h3>Scope and requirements</h3>
+      <h3>Why the output holds up</h3>
       <ul>
-        <li>No layout logic: canvas size, placement, grouping and font choice stay with you or your project; this skill only turns them into a clean PSD</li>
-        <li>Requires genuine Photoshop on macOS or Windows plus Python 3.9+ with Pillow; Linux and Photoshop Elements are not supported</li>
-        <li>Fonts must already be installed and recognized by Photoshop; PS never throws on a bad font name, so the skill lets you probe it first</li>
-        <li>Includes a one-command self-test to verify your Python environment and Photoshop link before running real work</li>
+        <li>Rendered by your real local Photoshop, not approximated by a third-party library—text layers stay genuinely editable without filled-in glyphs</li>
+        <li>Saves to a new file by default so originals stay untouched; if a target layer isn&#x27;t found, it fails loudly and lists available layer names instead of silently skipping</li>
+        <li>Can probe whether Photoshop actually recognizes a font before editing, avoiding PS&#x27;s silent font substitution</li>
+        <li>Includes a one-command self-test to verify Python and the Photoshop link before touching real files</li>
+      </ul>
+    </section>
+    <section class="capability-block">
+      <h3>Requirements and scope</h3>
+      <ul>
+        <li>Only hard requirement: genuine Photoshop installed on macOS or Windows plus Python 3.9+ with Pillow; Linux and Photoshop Elements are not supported</li>
+        <li>Fonts used in the edit must already be installed and recognized by Photoshop</li>
+        <li>No layout decisions: canvas size, placement and font choice stay with you or your project—this skill focuses on turning your intent into a clean PSD</li>
       </ul>
     </section>
         </section>
