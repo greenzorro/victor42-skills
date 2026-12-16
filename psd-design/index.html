@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSD 设计 - Victor42 · Agent Skills</title>
+
+    <meta name="description" content="当你要把已有 PSD 拆图层做尺寸延展、改稿，或生成能改字的 PSD，它直接调本机 Photoshop 干活，不破坏原结构。">
+    <meta name="author" content="Victor42">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://skills.victor42.work/psd-design/">
+
+    <link rel="alternate" hreflang="zh-CN" href="https://skills.victor42.work/psd-design/">
+    <link rel="alternate" hreflang="en" href="https://skills.victor42.work/psd-design/">
+    <link rel="alternate" hreflang="x-default" href="https://skills.victor42.work/psd-design/">
+
+    <meta name="skill:slug" content="psd-design">
+    <meta name="skill:cli-install" content="npx skills add greenzorro/victor42-skills --skill psd-design -g">
+    <meta name="skill:download-url" content="https://cloud.victor42.work/skills/psd-design.zip">
+    <meta name="skill:install-dir" content="psd-design">
+
+    <link rel="alternate" type="application/zip" href="https://cloud.victor42.work/skills/psd-design.zip" title="PSD Design skill package">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PSD 设计 - Victor42 · Agent Skills">
+    <meta property="og:description" content="当你要把已有 PSD 拆图层做尺寸延展、改稿，或生成能改字的 PSD，它直接调本机 Photoshop 干活，不破坏原结构。">
+    <meta property="og:url" content="https://skills.victor42.work/psd-design/">
+    <meta property="og:site_name" content="Victor42 · Agent Skills">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:image" content="https://skills.victor42.work/assets/og-psd-design.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PSD 设计 skill cover">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PSD 设计">
+    <meta name="twitter:description" content="当你要把已有 PSD 拆图层做尺寸延展、改稿，或生成能改字的 PSD，它直接调本机 Photoshop 干活，不破坏原结构。">
+    <meta name="twitter:image" content="https://skills.victor42.work/assets/og-psd-design.png">
+
+    <meta name="theme-color" content="#2A9D8F">
+    <link rel="icon" type="image/x-icon" href="https://victor42.work/assets/images/favicon.ico">
+
+    <script src="../assets/analytics.js"></script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PSD Design",
+  "alternateName": "PSD 设计",
+  "description": "When you need to split an existing PSD for a new-size adaptation, edit a PSD, or build a fresh editable one, it drives your local Photoshop directly without breaking the layer structure.",
+  "url": "https://skills.victor42.work/psd-design/",
+  "downloadUrl": "https://cloud.victor42.work/skills/psd-design.zip",
+  "codeRepository": "https://github.com/greenzorro/victor42-skills",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Cross-platform (AI agent runtime)",
+  "author": {
+    "@type": "Person",
+    "name": "Victor42",
+    "url": "https://victor42.work/"
+  },
+  "image": "https://skills.victor42.work/assets/og-psd-design.png",
+  "dateModified": "2026-12-16"
+}
+    </script>
+
+    <link rel="stylesheet" href="../assets/style.css?v=20260811">
+
+    <script>
+    (function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlTheme = urlParams.get('theme');
+        if (urlTheme === 'dark' || urlTheme === 'light') {
+            localStorage.setItem('theme', urlTheme);
+        }
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+        if (theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    })();
+    </script>
+
+    <script type="application/json" id="site-data">{"origin": "https://skills.victor42.work", "cdnBase": "https://cloud.victor42.work/skills", "parentSite": "https://victor42.work/", "parentLabel": {"zh": "小玩意", "en": "Gadgets"}, "github": "https://github.com/greenzorro/victor42-skills"}</script>
+</head>
+<body>
+    <button class="theme-toggle" id="theme-toggle" aria-label="切换深色模式" type="button">
+        <span class="theme-icon" aria-hidden="true">🌙</span>
+    </button>
+
+    <button class="lang-toggle" id="lang-toggle" aria-label="切换语言" type="button">
+        <span class="lang-icon" aria-hidden="true">🌐</span>
+        <span class="lang-text">EN</span>
+    </button>
+
+    <div class="container">
+        <header class="skill-detail-header">
+            <a class="back-link" href="../">← Victor42 · Agent Skills</a>
+            <div class="detail-emoji" aria-hidden="true">🎨</div>
+            <h1 class="detail-title" data-lang="zh">PSD 设计</h1>
+            <h1 class="detail-title" data-lang="en" hidden>PSD Design</h1>
+            <p class="detail-summary" data-lang="zh">当你要把已有 PSD 拆图层做尺寸延展、改稿，或生成能改字的 PSD，它直接调本机 Photoshop 干活，不破坏原结构。</p>
+            <p class="detail-summary" data-lang="en" hidden>When you need to split an existing PSD for a new-size adaptation, edit a PSD, or build a fresh editable one, it drives your local Photoshop directly without breaking the layer structure.</p>
+        </header>
+
+        <section class="panel">
+            <h2 data-lang="zh">触发词</h2>
+            <h2 data-lang="en" hidden>Triggers</h2>
+            <ul class="tag-list" data-lang="zh">
+    <li>PSD</li>
+    <li>生成 PSD</li>
+    <li>PSD 改文字</li>
+    <li>PSD 拆图层</li>
+    <li>字体回落</li>
+            </ul>
+            <ul class="tag-list" data-lang="en" hidden>
+    <li>PSD</li>
+    <li>generate PSD</li>
+    <li>edit PSD text</li>
+    <li>export PSD layers</li>
+    <li>Photoshop font fallback</li>
+            </ul>
+        </section>
+
+        <section class="panel capabilities-panel" data-lang="zh">
+            <h2>能力</h2>
+    <section class="capability-block">
+      <h3>你可以这样交代它</h3>
+      <ul>
+        <li>「把这张横版海报 PSD 拆出背景、人物和 logo，重排成竖版尺寸，文字还要能改」→ 先导出透明图层素材，再按新画布生成带真实文本层的可编辑 PSD，附预览图</li>
+        <li>「把这份 PSD 的主标题改掉，logo 换新图，背景先隐藏」→ 保留原图层结构与样式，默认另存新文件</li>
+        <li>「把这份 PSD 的所有图层导成透明 PNG 素材」→ 每个图层一张满幅透明图，附逐条 OK/MISS 核对表</li>
+        <li>不用手写脚本：把需求说清楚，Agent 负责整理参数并调 Photoshop 跑完</li>
+      </ul>
+    </section>
+    <section class="capability-block">
+      <h3>边界与运行前提</h3>
+      <ul>
+        <li>不含版式逻辑：画布多大、元素放哪、选什么字体都由你或具体项目决定，它只负责把设计准确落成 PSD</li>
+        <li>需要本机装有正版 Photoshop（macOS 或 Windows）与 Python 3.9+（含 Pillow）；Linux 与 Photoshop Elements 不支持</li>
+        <li>用到的字体仍需已安装且能被 Photoshop 识别；写错字体名时 PS 不会报错，开工前可用它提前探测</li>
+        <li>首次使用可一键自检环境与 Photoshop 链路，确认无误再批量出图</li>
+      </ul>
+    </section>
+        </section>
+        <section class="panel capabilities-panel" data-lang="en" hidden>
+            <h2>Capabilities</h2>
+    <section class="capability-block">
+      <h3>What you can ask</h3>
+      <ul>
+        <li>“Split the background, subject and logo out of this landscape poster PSD and adapt it into a vertical size, keeping the text editable.” → exports transparent layer assets, then builds a new editable PSD on the target canvas with real text layers and a preview image</li>
+        <li>“Update the headline in this PSD, swap the logo, and hide the background.” → keeps the original layer structure and styles, saving to a new file by default</li>
+        <li>“Export every layer in this PSD as transparent PNG assets.” → full-canvas transparent PNGs, plus a line-by-line OK/MISS report</li>
+        <li>No scripting by hand: state what you need, and the agent builds the spec and runs Photoshop for you</li>
+      </ul>
+    </section>
+    <section class="capability-block">
+      <h3>Scope and requirements</h3>
+      <ul>
+        <li>No layout logic: canvas size, placement, grouping and font choice stay with you or your project; this skill only turns them into a clean PSD</li>
+        <li>Requires genuine Photoshop on macOS or Windows plus Python 3.9+ with Pillow; Linux and Photoshop Elements are not supported</li>
+        <li>Fonts must already be installed and recognized by Photoshop; PS never throws on a bad font name, so the skill lets you probe it first</li>
+        <li>Includes a one-command self-test to verify your Python environment and Photoshop link before running real work</li>
+      </ul>
+    </section>
+        </section>
+
+        <section class="panel install-block">
+            <h2 id="install-title">给 AI 的安装指令</h2>
+            <p class="copy-hint">
+                <button type="button" class="copy-link" id="copy-btn">
+                    <span data-lang="zh">复制安装指令</span>
+                    <span data-lang="en" hidden>Copy the install prompt</span>
+                </button>
+                <span data-lang="zh">发给 AI。</span>
+                <span data-lang="en" hidden> and send it to your AI.</span>
+            </p>
+            <div id="install-zh" data-lang="zh">
+                <pre>请帮我安装 Victor42 的 PSD 设计 skill：
+1. 在终端运行：npx skills add greenzorro/victor42-skills --skill psd-design -g
+2. 若没有 Node，可改为下载 https://cloud.victor42.work/skills/psd-design.zip，解压到当前环境的 skills 目录（文件夹名 psd-design），确认其中存在 SKILL.md
+3. 完成后告诉我</pre>
+            </div>
+            <div id="install-en" data-lang="en" hidden>
+                <pre>Please install Victor42&#x27;s PSD Design skill:
+1. Run in your terminal: npx skills add greenzorro/victor42-skills --skill psd-design -g
+2. If you don&#x27;t have Node, download https://cloud.victor42.work/skills/psd-design.zip, extract into your agent&#x27;s skills directory as psd-design, and confirm SKILL.md exists
+3. Tell me when it&#x27;s done</pre>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p id="footer-text"></p>
+        </footer>
+    </div>
+
+    <script src="../assets/shared.js?v=20260811"></script>
+    <script src="../assets/skill.js?v=20260811"></script>
+</body>
+</html>

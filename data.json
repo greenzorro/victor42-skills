@@ -623,6 +623,79 @@
       "zipFile": "cognition-shaper.zip",
       "installDir": "cognition-shaper",
       "updated": "2026-08-18"
+    },
+    {
+      "slug": "psd-design",
+      "emoji": "🎨",
+      "name": {
+        "zh": "PSD 设计",
+        "en": "PSD Design"
+      },
+      "summary": {
+        "zh": "当你要把已有 PSD 拆图层做尺寸延展、改稿，或生成能改字的 PSD，它直接调本机 Photoshop 干活，不破坏原结构。",
+        "en": "When you need to split an existing PSD for a new-size adaptation, edit a PSD, or build a fresh editable one, it drives your local Photoshop directly without breaking the layer structure."
+      },
+      "capabilities": {
+        "zh": [
+          {
+            "heading": "你可以这样交代它",
+            "items": [
+              "「把这张横版海报 PSD 拆出背景、人物和 logo，重排成竖版尺寸，文字还要能改」→ 先导出透明图层素材，再按新画布生成带真实文本层的可编辑 PSD，附预览图",
+              "「把这份 PSD 的主标题改掉，logo 换新图，背景先隐藏」→ 保留原图层结构与样式，默认另存新文件",
+              "「把这份 PSD 的所有图层导成透明 PNG 素材」→ 每个图层一张满幅透明图，附逐条 OK/MISS 核对表",
+              "不用手写脚本：把需求说清楚，Agent 负责整理参数并调 Photoshop 跑完"
+            ]
+          },
+          {
+            "heading": "边界与运行前提",
+            "items": [
+              "不含版式逻辑：画布多大、元素放哪、选什么字体都由你或具体项目决定，它只负责把设计准确落成 PSD",
+              "需要本机装有正版 Photoshop（macOS 或 Windows）与 Python 3.9+（含 Pillow）；Linux 与 Photoshop Elements 不支持",
+              "用到的字体仍需已安装且能被 Photoshop 识别；写错字体名时 PS 不会报错，开工前可用它提前探测",
+              "首次使用可一键自检环境与 Photoshop 链路，确认无误再批量出图"
+            ]
+          }
+        ],
+        "en": [
+          {
+            "heading": "What you can ask",
+            "items": [
+              "“Split the background, subject and logo out of this landscape poster PSD and adapt it into a vertical size, keeping the text editable.” → exports transparent layer assets, then builds a new editable PSD on the target canvas with real text layers and a preview image",
+              "“Update the headline in this PSD, swap the logo, and hide the background.” → keeps the original layer structure and styles, saving to a new file by default",
+              "“Export every layer in this PSD as transparent PNG assets.” → full-canvas transparent PNGs, plus a line-by-line OK/MISS report",
+              "No scripting by hand: state what you need, and the agent builds the spec and runs Photoshop for you"
+            ]
+          },
+          {
+            "heading": "Scope and requirements",
+            "items": [
+              "No layout logic: canvas size, placement, grouping and font choice stay with you or your project; this skill only turns them into a clean PSD",
+              "Requires genuine Photoshop on macOS or Windows plus Python 3.9+ with Pillow; Linux and Photoshop Elements are not supported",
+              "Fonts must already be installed and recognized by Photoshop; PS never throws on a bad font name, so the skill lets you probe it first",
+              "Includes a one-command self-test to verify your Python environment and Photoshop link before running real work"
+            ]
+          }
+        ]
+      },
+      "triggers": {
+        "zh": [
+          "PSD",
+          "生成 PSD",
+          "PSD 改文字",
+          "PSD 拆图层",
+          "字体回落"
+        ],
+        "en": [
+          "PSD",
+          "generate PSD",
+          "edit PSD text",
+          "export PSD layers",
+          "Photoshop font fallback"
+        ]
+      },
+      "zipFile": "psd-design.zip",
+      "installDir": "psd-design",
+      "updated": "2026-12-16"
     }
   ]
 }
